@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #2a2d70;
+  --color-orange: #eb5427;
+  --color-gold: #f8ae4b;
+  --color-cream: #f3e4c5;
+  --color-paper: #fffbf3;
+  --font-sans: "Cairo", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Reem Kufi", "Cairo", sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-paper font-sans text-navy antialiased; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-orange); outline-offset: 3px; }
+  dialog { margin: auto; }
+  dialog::backdrop { background: rgb(20 21 58 / 0.75); }
+}
+
+/* Infinite Marquee */
+.marquee { direction: ltr; overflow: hidden; }
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 50s linear infinite;
+  will-change: transform;
+}
+
+.marquee-group { display: flex; flex: 0 0 auto; align-items: center; }
+
+.marquee-item {
+  display: flex;
+  flex: 0 0 auto;
+  direction: rtl;
+  align-items: center;
+  gap: 28px;
+  padding-inline: 14px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 640px) {
+  .marquee-item { gap: 18px; padding-inline: 9px; font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track { animation: none; }
+}
