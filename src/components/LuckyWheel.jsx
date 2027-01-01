@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import toast from 'react-hot-toast'
 import { X } from 'lucide-react'
-import { OPEN_EVENT, PRIZES, PRIZE_KEY, SEEN_KEY, readPrize, readStorage, writeStorage } from '../utils/prize'
+import { OPEN_EVENT, PRIZE_EVENT, PRIZES, readPrize, savePrize } from '../utils/prize'
 import { whatsappLink } from '../utils/whatsapp'
 
 const SLICE = 360 / PRIZES.length
@@ -21,10 +21,10 @@ export default function LuckyWheel() {
   useEffect(() => {
     const open = () => {
       if (!dialog.current.open) dialog.current.showModal()
-      writeStorage(SEEN_KEY, '1')
     }
     window.addEventListener(OPEN_EVENT, open)
-    const timer = readStorage(SEEN_KEY) ? null : setTimeout(open, 1500)
+    // العجلة بتفتح مع كل دخول للموقع
+    const timer = setTimeout(open, 1500)
     return () => {
       window.removeEventListener(OPEN_EVENT, open)
       clearTimeout(timer)
@@ -34,8 +34,7 @@ export default function LuckyWheel() {
   const spin = () => {
     if (prize || readPrize()) return
     const i = Math.floor(Math.random() * PRIZES.length)
-    // نحفظ النتيجة قبل الحركة عشان الـ refresh مايديش لفة تانية
-    writeStorage(PRIZE_KEY, PRIZES[i].id)
+    savePrize(PRIZES[i])
     setPrize(PRIZES[i])
     setRotation(360 * 6 - angleFor(i))
   }
@@ -43,18 +42,19 @@ export default function LuckyWheel() {
   const finish = () => {
     if (!prize || done) return
     setDone(true)
+    window.dispatchEvent(new Event(PRIZE_EVENT))
     toast.success(`مبروك! كسبت ${prize.label}`)
   }
 
   return (
-    <dialog ref={dialog} aria-labelledby="wheel-title"
+    <dialog ref={dialog} aria-labelledby="wheel-title" onClose={finish}
       className="w-[min(92vw,400px)] max-h-[92dvh] overflow-x-hidden rounded-3xl border-4 border-gold bg-navy p-6 text-center text-cream">
       <button type="button" onClick={() => dialog.current.close()} aria-label="إغلاق"
         className="absolute top-3 left-3 grid size-9 place-items-center rounded-full bg-cream/10 hover:bg-cream/20">
         <X className="size-5" />
       </button>
       <h2 id="wheel-title" className="mt-4 font-display text-3xl font-bold text-gold">هديتك في رمضان</h2>
-      <p className="mt-1 text-sm">لفّ العجلة مرة واحدة واعرف هديتك</p>
+      <p className="mt-1 text-sm">لفّ العجلة واعرف هديتك والأسعار</p>
 
       <div dir="ltr" className="relative mx-auto mt-6 size-64">
         <span className="absolute -top-2 left-1/2 z-10 h-0 w-0 -translate-x-1/2 border-x-[14px] border-t-[26px] border-x-transparent border-t-cream" />
@@ -76,6 +76,7 @@ export default function LuckyWheel() {
         {done && prize ? (
           <>
             <p className="text-lg font-extrabold text-gold">مبروك! {prize.label}</p>
+            <p className="text-sm">{prize.discount ? 'الأسعار ظهرت دلوقتي بعد الخصم' : 'الأسعار ظهرت دلوقتي، وهديتك هتتكتب في رسالة الطلب'}</p>
             <a href={whatsappLink(`أهلًا Made For You، كسبت من عجلة الحظ: ${prize.label}`)} target="_blank" rel="noopener noreferrer"
               className="mt-4 inline-block rounded-full bg-orange px-6 py-3 font-bold text-white hover:bg-gold hover:text-navy">
               استخدم هديتك على واتساب

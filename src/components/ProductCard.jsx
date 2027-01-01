@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
-import { CUSTOM_NOTE, PRICE_NOTE, formatSize } from '../data/products'
+import { CUSTOM_NOTE, formatSize } from '../data/products'
+import Price from './Price'
 import ProductImage from './ProductImage'
 
 export default function ProductCard({ product }) {
@@ -17,7 +18,9 @@ export default function ProductCard({ product }) {
           <div><dt className="inline font-bold">المقاس: </dt><dd className="inline">{formatSize(product.size)}</dd></div>
         </dl>
         <p className="mt-2 rounded-lg bg-cream/60 px-2 py-1 text-center text-xs font-bold">{CUSTOM_NOTE}</p>
-        <p className="mt-auto pt-3 text-sm font-extrabold text-orange">{PRICE_NOTE}</p>
+        <div className="mt-auto pt-3">
+          <Price price={product.price} />
+        </div>
         {/* after:inset-0 بيخلي الكارت كله قابل للضغط */}
         <Link to={`/product/${product.id}`}
           className="mt-2 flex items-center justify-center gap-2 rounded-full bg-navy py-2 text-sm font-bold text-cream transition after:absolute after:inset-0 group-hover:bg-orange group-hover:text-white">

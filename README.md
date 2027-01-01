@@ -31,7 +31,5 @@ npm run build    # قبل الرفع
 - آراء العملاء: `public/images/reviews/` ثم `REVIEWS` في `site.js`
 
 ## ملاحظات
-- عجلة الحظ: الجوائز التلاتة بنفس الاحتمال، والمنع على نفس المتصفح فقط (LocalStorage)،
-  والعميل يقدر يمسحه. راجع أي هدية بنفسك قبل تأكيد الأوردر.
-- لتجربة العجلة تاني امسح `mfy-gift-prize` و`mfy-gift-seen` من LocalStorage.
 # madeforyou-ramadancatalog
+- عجلة الحظ: بتفتح مع كل دخول للموقع، والنتيجة مش بتتحفظ بعد الـ refresh.

@@ -1,29 +1,20 @@
+// discount: نسبة الخصم على الأسعار (0 يعني الهدية منتج مش خصم)
 export const PRIZES = [
-  { id: "gift", label: "خصم 5%", short: "خصم 5%" },
-  { id: "discount", label: "خصم 10%", short: "خصم 10%" },
-  { id: "shipping", label: "خصم 15%", short: "خصم 15%" },
+  { id: "discount10", label: "خصم 10%", short: "خصم 10%", discount: 10 },
+  { id: "drop-burner", label: "مبخرة قطرة هدية", short: "مبخرة هدية", discount: 0 },
+  { id: "keychain", label: "ميدالية هدية", short: "ميدالية هدية", discount: 0 },
 ];
 
-export const PRIZE_KEY = "mfy-gift-prize";
-export const SEEN_KEY = "mfy-gift-seen";
 export const OPEN_EVENT = "mfy:open-gift";
+export const PRIZE_EVENT = "mfy:prize-revealed";
 
-// localStorage ممكن يرمي خطأ في بعض أوضاع المتصفح
-export function readStorage(key) {
-  try {
-    return localStorage.getItem(key);
-  } catch {
-    return null;
-  }
-}
+// الهدية محفوظة طول الزيارة بس: أي refresh أو دخول جديد يلعب تاني
+let currentPrize = null;
 
-export function writeStorage(key, value) {
-  try {
-    localStorage.setItem(key, value);
-  } catch {
-    /* نكمل من غير حفظ */
-  }
-}
+export const readPrize = () => currentPrize;
 
-export const readPrize = () =>
-  PRIZES.find((p) => p.id === readStorage(PRIZE_KEY)) ?? null;
+export const savePrize = (prize) => {
+  currentPrize = prize;
+};
+
+export const openWheel = () => window.dispatchEvent(new Event(OPEN_EVENT));

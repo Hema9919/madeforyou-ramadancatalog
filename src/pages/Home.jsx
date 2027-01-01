@@ -9,6 +9,7 @@ import CustomRequest from '../components/CustomRequest'
 import Features from '../components/Features'
 import Reviews from '../components/Reviews'
 import ReviewVideos from "../components/ReviewVideos";
+import KeychainOffer from '../components/KeychainOffer'
 export default function Home() {
   return (
     <>
@@ -22,6 +23,8 @@ export default function Home() {
       {CATEGORIES.map((c) => (
         <ProductCarousel key={c.id} category={c} products={PRODUCTS.filter((p) => p.category === c.id)} />
       ))}
+            <KeychainOffer />
+
       <CustomRequest />
       <Features />
       <Reviews />
