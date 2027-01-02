@@ -5,6 +5,7 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import WhatsAppButton from './components/WhatsAppButton'
 import LuckyWheel from './components/LuckyWheel'
+import Cart from './components/Cart'
 import Home from './pages/Home'
 import ProductDetails from './pages/ProductDetails'
 import NotFound from './pages/NotFound'
@@ -32,6 +33,7 @@ export default function App() {
       </main>
       <Footer />
       <WhatsAppButton />
+      <Cart />
       <LuckyWheel />
       <Toaster position="top-center" toastOptions={{ style: { direction: 'rtl' } }} />
     </>

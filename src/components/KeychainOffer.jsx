@@ -1,9 +1,7 @@
-import { whatsappLink } from '../utils/whatsapp'
-import { WhatsAppIcon } from './Icons'
+import { ShoppingBag } from 'lucide-react'
+import { KEYCHAIN_OFFER } from '../data/offers'
 
-// غيّر الأسعار من هنا
-const OLD_PRICE = 60
-const NEW_PRICE = 55
+// الأسعار بتتغير من src/data/offers.js
 
 export default function KeychainOffer() {
   return (
@@ -12,20 +10,16 @@ export default function KeychainOffer() {
         <div>
           <p className="font-display text-2xl font-bold">عرض الميداليتين</p>
           <p className="mt-1 flex items-baseline justify-center gap-3 sm:justify-start">
-            <span className="text-3xl font-extrabold text-orange">{NEW_PRICE} جنيه</span>
+            <span className="text-3xl font-extrabold text-orange">{KEYCHAIN_OFFER.price} جنيه</span>
             <span className="text-lg text-navy/60">
-              بدل <del>{OLD_PRICE} جنيه</del>
+              بدل <del>{KEYCHAIN_OFFER.regular} جنيه</del>
             </span>
           </p>
         </div>
-        <a
-          href={whatsappLink(`أهلًا Made For You، عايز عرض الميداليتين بـ ${NEW_PRICE} جنيه.`)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-3 rounded-full bg-navy px-7 py-3 font-bold text-cream transition hover:bg-orange hover:text-white"
-        >
-          <WhatsAppIcon /> اطلب العرض
-        </a>
+        <p className="flex items-center gap-2 font-bold">
+          <ShoppingBag className="size-5 shrink-0 text-orange" aria-hidden="true" />
+          ضيف أي ميداليتين للسلة والعرض يتطبق تلقائي
+        </p>
       </div>
     </section>
   )

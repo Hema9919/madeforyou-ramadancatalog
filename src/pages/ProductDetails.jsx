@@ -2,27 +2,37 @@ import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
-import { ArrowRight, Printer , Truck,TriangleAlert  } from "lucide-react";
+import { ArrowRight, Printer, ShoppingBag, Truck } from "lucide-react";
 import {
   CATEGORIES,
   CUSTOM_NOTE,
   PRODUCTS,
   formatSize,
 } from "../data/products";
-import { productMessage, whatsappLink } from "../utils/whatsapp";
+import toast from "react-hot-toast";
+import { questionMessage, whatsappLink } from "../utils/whatsapp";
+import { addToCart, openCart } from "../utils/cart";
+import QuantityStepper from "../components/QuantityStepper";
 import { WhatsAppIcon } from "../components/Icons";
 import ProductImage from "../components/ProductImage";
 import Price from "../components/Price";
-import usePrize from "../hooks/usePrize";
 import { priceOptions } from "../utils/price";
 import NotFound from "./NotFound";
 
 function Details({ product }) {
   const [image, setImage] = useState(product.images[0]);
   const [choice, setChoice] = useState(0);
-  usePrize(); // عشان رسالة واتساب تتحدث بعد اللف
+  const [qty, setQty] = useState(1);
+  const [added, setAdded] = useState(false);
   const options = priceOptions(product.price);
   const category = CATEGORIES.find((c) => c.id === product.category);
+
+  const add = () => {
+    addToCart(product.id, options[choice]?.label ?? "", qty);
+    setQty(1);
+    setAdded(true);
+    toast.success("اتضاف للسلة");
+  };
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
@@ -127,21 +137,33 @@ function Details({ product }) {
             <Truck className="size-5 shrink-0 text-orange" aria-hidden="true" />{" "}
             توصيل لكل محافظات مصر
           </p>
-                    {/* <p className="mt-5 flex items-center gap-3 rounded-2xl bg-cream/60 p-4 font-bold">
-            <TriangleAlert
-              className="size-5 shrink-0 text-orange"
-              aria-hidden="true"
-            />{" "}
-            السعر الحالي غير شامل التوصيل
-          </p> */}
-
+          <div className="mt-6 flex items-center justify-between gap-4">
+            <span className="font-extrabold">الكمية</span>
+            <QuantityStepper value={qty} onChange={setQty} label="الكمية" />
+          </div>
+          <button
+            type="button"
+            onClick={add}
+            className="mt-4 flex w-full items-center justify-center gap-3 rounded-full bg-navy py-4 text-lg font-bold text-cream transition hover:-translate-y-0.5 hover:bg-orange hover:text-white"
+          >
+            <ShoppingBag className="size-6" aria-hidden="true" /> أضف للسلة
+          </button>
+          {added && (
+            <button
+              type="button"
+              onClick={openCart}
+              className="mt-3 w-full rounded-full border-2 border-navy py-3 font-bold transition hover:bg-cream"
+            >
+              شوف السلة وأكمل الأوردر
+            </button>
+          )}
           <a
-            href={whatsappLink(productMessage(product, options[choice]))}
+            href={whatsappLink(questionMessage(product))}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 flex items-center justify-center gap-3 rounded-full bg-navy py-4 text-lg font-bold text-cream transition hover:-translate-y-0.5 hover:bg-orange hover:text-white"
+            className="mt-4 flex items-center justify-center gap-2 text-sm font-bold underline-offset-4 hover:underline"
           >
-            <WhatsAppIcon /> اطلب عبر واتساب
+            <WhatsAppIcon className="size-4" /> عندك سؤال عن المنتج؟ اسألنا
           </a>
         </div>
       </div>

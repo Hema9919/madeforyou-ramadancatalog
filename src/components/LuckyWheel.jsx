@@ -2,8 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import toast from 'react-hot-toast'
 import { X } from 'lucide-react'
-import { OPEN_EVENT, PRIZE_EVENT, PRIZES, readPrize, savePrize } from '../utils/prize'
-import { whatsappLink } from '../utils/whatsapp'
+import { OPEN_EVENT, PRIZE_EVENT, PRIZES, pickPrizeIndex, readPrize, savePrize } from '../utils/prize'
 
 const SLICE = 360 / PRIZES.length
 const angleFor = (i) => i * SLICE + SLICE / 2
@@ -33,7 +32,7 @@ export default function LuckyWheel() {
 
   const spin = () => {
     if (prize || readPrize()) return
-    const i = Math.floor(Math.random() * PRIZES.length)
+    const i = pickPrizeIndex()
     savePrize(PRIZES[i])
     setPrize(PRIZES[i])
     setRotation(360 * 6 - angleFor(i))
@@ -76,11 +75,11 @@ export default function LuckyWheel() {
         {done && prize ? (
           <>
             <p className="text-lg font-extrabold text-gold">مبروك! {prize.label}</p>
-            <p className="text-sm">{prize.discount ? 'الأسعار ظهرت دلوقتي بعد الخصم' : 'الأسعار ظهرت دلوقتي، وهديتك هتتكتب في رسالة الطلب'}</p>
-            <a href={whatsappLink(`أهلًا Made For You، كسبت من عجلة الحظ: ${prize.label}`)} target="_blank" rel="noopener noreferrer"
-              className="mt-4 inline-block rounded-full bg-orange px-6 py-3 font-bold text-white hover:bg-gold hover:text-navy">
-              استخدم هديتك على واتساب
-            </a>
+            <p className="text-sm">الأسعار ظهرت، وهديتك هتتضاف لأوردرك في السلة</p>
+            <button type="button" onClick={() => dialog.current.close()}
+              className="mt-4 inline-block rounded-full bg-orange px-8 py-3 font-bold text-white hover:bg-gold hover:text-navy">
+              كمّل تسوق
+            </button>
           </>
         ) : (
           <button type="button" onClick={spin} disabled={Boolean(prize)}
